@@ -10,7 +10,8 @@ defmodule TaiwanMountianMap.Application do
     children = [
       TaiwanMountianMapWeb.Telemetry,
       TaiwanMountianMap.Repo,
-      {DNSCluster, query: Application.get_env(:taiwan_mountian_map, :dns_cluster_query) || :ignore},
+      {DNSCluster,
+       query: Application.get_env(:taiwan_mountian_map, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: TaiwanMountianMap.PubSub},
       # Start a worker by calling: TaiwanMountianMap.Worker.start_link(arg)
       # {TaiwanMountianMap.Worker, arg},
